@@ -24,8 +24,8 @@ public class BMICalculator {
 
     public static void main(String[] args) {
         if (args.length != 2) {
-            System.out.println("Usage: java BMICalculator <weightKg> <heightMeters>");
-            return;
+            System.err.println("Usage: java BMICalculator <weightKg> <heightMeters>");
+            System.exit(1);
         }
 
         try {
@@ -34,9 +34,11 @@ public class BMICalculator {
             double bmi = calculateBmi(weightKg, heightMeters);
             System.out.printf("BMI: %.2f (%s)%n", bmi, bmiCategory(bmi));
         } catch (NumberFormatException ex) {
-            System.out.println("Weight and height must be numbers.");
+            System.err.println("Weight and height must be numbers.");
+            System.exit(1);
         } catch (IllegalArgumentException ex) {
-            System.out.println(ex.getMessage());
+            System.err.println(ex.getMessage());
+            System.exit(1);
         }
     }
 }
